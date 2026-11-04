@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}
+<h2>{{ item.title or item.kind }}</h2>
+<p><span class="pill">{{ item.kind }}</span> <span class="pill">{{ item.channel }}</span> <span class="pill">{{ item.status }}</span>
+{% if item.voice_score is not none %}<span class="pill">voice {{ item.voice_score }}</span>{% endif %} <span class="pill">cost {{ item.cost_cents }}c</span></p>
+{% for f in item.flags %}<div class="{{ 'bad' if f.severity=='block' else 'warn' }}">&bull; [{{ f.gate }}] {{ f.message }}</div>{% endfor %}
+{% if item.meta %}<details><summary>Meta</summary><pre>{{ item.meta }}</pre></details>{% endif %}
+{% if item.status in ['needs_ok','voice_review','held','failed'] %}
+<form method="post" action="/items/{{ item.id }}/approve"><textarea name="body" rows="9">{{ item.body }}</textarea>
+<p><button class="primary">Approve{% if item.status=='voice_review' %} (override voice gate){% endif %}</button></p></form>
+<form method="post" action="/items/{{ item.id }}/hold"><button>Hold</button></form>
+{% else %}<div class="card"><pre>{{ item.body }}</pre></div>{% endif %}
+<h3>Trail</h3><table>{% for t in trail %}<tr><td>{{ t.ts.strftime('%Y-%m-%d %H:%M') }}</td><td>{{ t.actor }}</td><td>{{ t.action }}</td></tr>{% endfor %}</table>
+{% endblock %}

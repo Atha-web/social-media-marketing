@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block body %}<h2>Audit log</h2>
+<table>{% for r in rows %}<tr><td>{{ r.ts.strftime('%m-%d %H:%M:%S') }}</td><td>{{ r.actor }}</td><td>{{ r.action }}</td><td>{% if r.item_id %}<a href="/items/{{ r.item_id }}">{{ r.item_id[:8] }}</a>{% endif %}</td></tr>{% endfor %}</table>{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<h2>Results &amp; ROI</h2>
+<div class="card">Spend this month: <b>${{ '%.2f'|format(spent) }}</b> of cap <b>${{ '%.2f'|format(cap) }}</b></div>
+<div class="card">{% for k,v in counts.items() %}<span class="pill">{{ k }}: {{ v }}</span> {% else %}No items yet.{% endfor %}</div>
+<h3>Recently published</h3>
+<table>{% for i in published %}<tr><td>{{ i.updated_at.strftime('%m-%d %H:%M') }}</td><td>{{ i.channel }}</td><td>{{ i.title or i.body[:60] }}</td><td>{{ i.external_id }}</td></tr>{% endfor %}</table>
+<h3>Metrics</h3>
+<table>{% for m in metrics %}<tr><td>{{ m.ts.strftime('%m-%d') }}</td><td>{{ m.source }}</td><td>{{ m.name }}</td><td>{{ m.value }}</td></tr>{% endfor %}</table>
+{% endblock %}

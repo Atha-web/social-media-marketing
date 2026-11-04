@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Login</title>
+<style>body{font:16px system-ui;display:grid;place-items:center;min-height:100vh;margin:0}form{width:min(320px,90vw);display:grid;gap:10px}input,button{font:inherit;padding:8px}</style></head>
+<body><form method="post" action="/login"><h2>Owner login</h2>
+{% if error %}<div style="color:#b91c1c">{{ error }}</div>{% endif %}
+<input type="password" name="password" placeholder="Password" autofocus required><button>Sign in</button></form></body></html>

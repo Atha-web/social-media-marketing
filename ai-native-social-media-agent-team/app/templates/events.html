@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<h2>Run a playbook</h2>
+<form method="post" action="/events" class="card">
+<select name="type">{% for p in playbooks %}<option value="{{ p.type }}">{{ p.title }}</option>{% endfor %}</select>
+<p><textarea name="details" rows="3" placeholder="Event details (e.g. review text, competitor offer, query)"></textarea></p>
+<button class="primary">Run</button></form>
+<h2>Recent events</h2>
+<table>{% for e in events %}<tr><td>{{ e.created_at.strftime('%m-%d %H:%M') }}</td><td>{{ e.type }}</td><td>{{ e.source }}</td><td>{{ e.status }}</td><td class="bad">{{ e.error or '' }}</td></tr>{% endfor %}</table>
+{% endblock %}

@@ -1,0 +1,7 @@
+<div class="card">
+  <div><a href="/items/{{ i.id }}"><b>{{ i.title or i.kind }}</b></a>
+  <span class="pill">{{ i.kind }}</span> <span class="pill">{{ i.channel }}</span> <span class="pill">{{ i.status }}</span></div>
+  <pre>{{ i.body[:400] }}</pre>
+  {% for f in i.flags %}<div class="{{ 'bad' if f.severity=='block' else 'warn' }}">&bull; {{ f.message }}</div>{% endfor %}
+  {% if i.error %}<div class="bad">Error: {{ i.error }}</div>{% endif %}
+</div>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Agent Team{% endblock %}</title>
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--card:#fff;--line:#e3e1da;--acc:#2d6a4f;--warn:#b45309;--bad:#b91c1c}
+@media(prefers-color-scheme:dark){:root{--bg:#161614;--fg:#eee;--card:#202020;--line:#333;--acc:#74c69d;--warn:#fbbf24;--bad:#f87171}}
+*{box-sizing:border-box}body{font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--fg);margin:0}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+header a{color:var(--fg);text-decoration:none}header a:hover{color:var(--acc)}header form{margin-left:auto}
+main{max-width:980px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+.pill{font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--line)}
+.warn{color:var(--warn)}.bad{color:var(--bad)}.banner{background:var(--warn);color:#000;padding:6px 16px;font-size:14px}
+button{font:inherit;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+button.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+textarea,input,select{font:inherit;width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:6px;border-bottom:1px solid var(--line);vertical-align:top}
+pre{white-space:pre-wrap;margin:0;font:inherit}
+</style></head><body>
+{% if settings().dry_run %}<div class="banner">DRY RUN: nothing is sent to any platform.</div>{% endif %}
+<header><b>Agent Team</b><a href="/">Queue</a><a href="/events">Events</a><a href="/results">Results</a><a href="/audit">Audit</a>
+<form method="post" action="/logout"><button>Log out</button></form></header>
+<main>{% block body %}{% endblock %}</main></body></html>

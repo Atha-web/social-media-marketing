@@ -18,3 +18,9 @@ __pycache__/
 
 # Claude Code local
 .claude/settings.local.json
+
+# Python
+.venv/
+*.db
+.pytest_cache/
+!.env.example

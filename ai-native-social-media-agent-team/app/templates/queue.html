@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<h2>Needs your OK ({{ needs|length }})</h2>
+{% for i in needs %}{% include "_item.html" %}{% else %}<p>Nothing waiting.</p>{% endfor %}
+<h2>Voice review ({{ voice|length }})</h2>
+{% for i in voice %}{% include "_item.html" %}{% else %}<p>None.</p>{% endfor %}
+<h2>Approved / scheduled ({{ upcoming|length }})</h2>
+{% for i in upcoming %}{% include "_item.html" %}{% else %}<p>None.</p>{% endfor %}
+{% if failed %}<h2>Failed</h2>{% for i in failed %}{% include "_item.html" %}{% endfor %}{% endif %}
+{% endblock %}
